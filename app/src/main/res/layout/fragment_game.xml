@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/background_grid">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/col_1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="59dp" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/switch_col"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_end="594dp" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/col_3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.83" />
+
+    <androidx.constraintlayout.helper.widget.Flow
+        android:layout_width="160dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        app:constraint_referenced_ids="robinet_bath, robinet_cuisine , robinet_salle_de_bain"
+        app:flow_maxElementsWrap="1"
+        app:flow_wrapMode="aligned"
+        app:layout_constraintEnd_toEndOf="@id/col_3"
+        app:layout_constraintStart_toStartOf="@id/col_3"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+
+        />
+
+    <TextView
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:text="!!!ALERTE!!!"
+        android:fontFamily="@font/pixel_game"
+        android:textColor="#64303C"
+        android:shadowColor="#ED5C5F"
+        android:shadowDx="4"
+        android:shadowDy="4"
+        android:shadowRadius="0.1"
+        android:textSize="30dp"
+        android:lineHeight="50dp"
+        android:height="25dp"
+        android:id="@+id/message_gaspillage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+    <TextView
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:text="!!!ALERTE!!!"
+        android:fontFamily="@font/pixel_game"
+        android:textColor="#64303C"
+        android:shadowColor="#ED5C5F"
+        android:shadowDx="-4"
+        android:shadowDy="-4"
+        android:shadowRadius="0.1"
+        android:textSize="30dp"
+        android:height="25dp"
+        android:id="@+id/message_gaspillage_double"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <com.example.ecohouse.components.PixelImageView
+        app:layout_constraintTop_toBottomOf="@id/message_gaspillage"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:id="@+id/jauge_gaspillage_fond"
+        android:layout_width="350dp"
+        android:layout_height="35dp"
+        android:src="@drawable/jauge_gaspillage"/>
+
+    <View
+        android:id="@+id/jauge_gaspillage"
+        android:layout_width="1dp"
+        android:layout_height="16dp"
+        android:layout_marginStart="12dp"
+        android:background="#ED5C5F"
+        app:layout_constraintBottom_toBottomOf="@id/jauge_gaspillage_fond"
+        app:layout_constraintStart_toStartOf="@id/jauge_gaspillage_fond"
+        app:layout_constraintTop_toTopOf="@id/jauge_gaspillage_fond" />
+        />
+
+
+    <ImageButton
+        android:layout_marginTop="20dp"
+        android:layout_marginRight="30dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_width="35dp"
+        android:layout_height="48dp"
+        android:background="@drawable/pause_button"
+        />
+
+
+    <View
+        android:id="@+id/thermo_background"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#F0A4B8"
+        app:layout_constraintTop_toTopOf="@id/thermo"
+        app:layout_constraintBottom_toBottomOf="@id/thermo"
+        app:layout_constraintStart_toStartOf="@id/thermo"
+        app:layout_constraintEnd_toEndOf="@id/thermo"
+        android:layout_margin="5dp" />
+
+    <com.example.ecohouse.components.PixelImageView
+        android:id="@+id/thermo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/thermo_contour"
+        app:layout_constraintStart_toStartOf="@id/col_1"
+        app:layout_constraintEnd_toEndOf="@+id/col_1"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/handGrab"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <View
+        android:id="@+id/thermo_jauge"
+        android:layout_width="0dp"
+        android:layout_height="10dp"
+        android:background="#7D6812"
+        app:layout_constraintBottom_toBottomOf="@id/thermo"
+        app:layout_constraintStart_toStartOf="@id/thermo"
+        app:layout_constraintEnd_toEndOf="@id/thermo"
+        android:layout_margin="7.5dp" />
+
+    <com.example.ecohouse.components.PixelImageView
+        android:id="@+id/thermo_handle"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:background="@drawable/thermo_handle"
+        app:layout_constraintTop_toTopOf="@id/thermo_jauge"
+        app:layout_constraintStart_toStartOf="@id/thermo_jauge"
+        app:layout_constraintEnd_toEndOf="@id/thermo_jauge"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="2dp"
+        android:fontFamily="@font/yoster_island"
+        android:text="Lampe de chevet 1"
+        android:textColor="#282727"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toTopOf="@id/light_switch_1"
+        app:layout_constraintEnd_toEndOf="@id/switch_col"
+        app:layout_constraintStart_toStartOf="@id/switch_col" />
+
+    <com.example.ecohouse.components.PixelImageView
+        android:id="@+id/light_switch_1"
+        android:layout_width="42dp"
+        android:layout_height="85dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="switch lumière"
+        android:scaleType="fitCenter"
+        android:src="@drawable/light_switch"
+        app:layout_constraintStart_toStartOf="@id/switch_col"
+        app:layout_constraintEnd_toEndOf="@id/switch_col"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/light_switch_2"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="2dp"
+        android:fontFamily="@font/yoster_island"
+        android:text="Lampe de chevet 2"
+        android:textColor="#282727"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toTopOf="@id/light_switch_2"
+        app:layout_constraintEnd_toEndOf="@id/switch_col"
+        app:layout_constraintStart_toStartOf="@id/switch_col" />
+
+    <ImageButton
+        android:id="@+id/light_switch_2"
+        android:layout_width="42dp"
+        android:layout_height="85dp"
+        android:layout_marginTop="16dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="switch lumière"
+        android:scaleType="fitCenter"
+        android:src="@drawable/light_switch"
+        app:layout_constraintStart_toStartOf="@id/switch_col"
+        app:layout_constraintEnd_toEndOf="@id/switch_col"
+        app:layout_constraintTop_toBottomOf="@+id/light_switch_1"
+        app:layout_constraintBottom_toTopOf="@+id/light_switch_3" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="2dp"
+        android:fontFamily="@font/yoster_island"
+        android:text="Lampe à pieds"
+        android:textColor="#282727"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toTopOf="@id/light_switch_3"
+        app:layout_constraintEnd_toEndOf="@id/switch_col"
+        app:layout_constraintStart_toStartOf="@id/switch_col" />
+
+
+    <ImageButton
+        android:id="@+id/light_switch_3"
+        android:layout_width="42dp"
+        android:layout_height="85dp"
+        android:layout_marginTop="16dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="switch lumière"
+        android:scaleType="fitCenter"
+        android:src="@drawable/light_switch"
+        app:layout_constraintStart_toStartOf="@id/switch_col"
+        app:layout_constraintEnd_toEndOf="@id/switch_col"
+        app:layout_constraintTop_toBottomOf="@+id/light_switch_2"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="-15dp"
+        android:fontFamily="@font/yoster_island"
+        android:text="Baignoire"
+        android:textColor="#282727"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toTopOf="@id/robinet_bath"
+        app:layout_constraintEnd_toEndOf="@id/col_3"
+        app:layout_constraintStart_toStartOf="@id/col_3" />
+
+    <com.example.ecohouse.components.PixelImageView
+        android:id="@+id/robinet_bath"
+        android:rotation="-90"
+        android:padding="20dp"
+        android:layout_width="130dp"
+        android:layout_height="130dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/faucet" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="-15dp"
+        android:fontFamily="@font/yoster_island"
+        android:text="Cuisine"
+        android:textColor="#282727"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toTopOf="@id/robinet_cuisine"
+        app:layout_constraintEnd_toEndOf="@id/col_3"
+        app:layout_constraintStart_toStartOf="@id/col_3" />
+
+    <com.example.ecohouse.components.PixelImageView
+        android:id="@+id/robinet_cuisine"
+        android:rotation="-90"
+        android:padding="20dp"
+        android:layout_width="130dp"
+        android:layout_height="130dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/faucet" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="-15dp"
+        android:fontFamily="@font/yoster_island"
+        android:text="Salle de bain"
+        android:textColor="#282727"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toTopOf="@id/robinet_salle_de_bain"
+        app:layout_constraintEnd_toEndOf="@id/col_3"
+        app:layout_constraintStart_toStartOf="@id/col_3" />
+
+    <com.example.ecohouse.components.PixelImageView
+        android:id="@+id/robinet_salle_de_bain"
+        android:rotation="-90"
+        android:padding="20dp"
+        android:layout_width="130dp"
+        android:layout_height="130dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/faucet" />
+
+
+    <FrameLayout
+        android:layout_width="350dp"
+        android:layout_height="330dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="20dp"
+        >
+
+        <com.example.ecohouse.components.PixelImageView
+            android:id="@+id/house"
+            android:layout_width="350dp"
+            android:layout_height="330dp"
+            android:layout_gravity="center"
+            android:scaleType="fitCenter"
+            android:src="@drawable/house_bg" />
+
+        <com.example.ecohouse.components.PixelImageView
+            android:id="@+id/cheminee"
+            android:tag="fireplace"
+            android:layout_width="40dp"
+            android:layout_height="38dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="77dp"
+            android:layout_marginBottom="75dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/cheminee_0" />
+
+        <com.example.ecohouse.components.PixelImageView
+            android:id="@+id/bath"
+            android:tag="faucet_bath"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start|top"
+            android:src="@drawable/bath_0"
+            android:layout_marginTop="83dp"
+            android:layout_marginStart="8dp"
+            />
+
+        <com.example.ecohouse.components.PixelImageView
+            android:id="@+id/faucet_sdb"
+            android:tag="faucet_sdb"
+            android:layout_width="21dp"
+            android:layout_height="32dp"
+            android:layout_gravity="start|top"
+            android:layout_marginStart="70dp"
+            android:layout_marginTop="77dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/faucet_sdb_0" />
+
+
+        <FrameLayout
+            android:id="@+id/kitchen_container"
+            android:layout_width="134dp"
+            android:layout_height="156dp"
+            android:layout_gravity="bottom|left"
+            android:layout_marginLeft="6dp"
+            android:layout_marginBottom="5dp">
+
+            <com.example.ecohouse.components.PixelImageView
+                android:id="@+id/kitchen_faucet"
+                android:tag="faucet_kitchen"
+                android:layout_width="60dp"
+                android:layout_height="42dp"
+                android:layout_gravity="top|left"
+                android:layout_marginLeft="40dp"
+                android:layout_marginTop="54dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/faucet_kitchen_0" />
+
+            <com.example.ecohouse.components.PixelImageView
+                android:id="@+id/stove"
+                android:tag="stove"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|left"
+                android:layout_marginLeft="2dp"
+                android:layout_marginTop="54dp"
+                android:src="@drawable/stove_off"
+
+                />
+
+            <com.example.ecohouse.components.PixelImageView
+                android:id="@+id/fridge"
+                android:tag="fridge"
+                android:layout_marginTop="43dp"
+                android:layout_marginRight="1dp"
+                android:layout_gravity="top|right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/fridge_closed"
+                />
+
+            <View
+                android:id="@+id/four"
+                android:layout_width="30dp"
+                android:layout_height="23dp"
+                android:layout_marginLeft="0dp"
+                android:layout_marginTop="50dp" />
+        </FrameLayout>
+
+        <com.example.ecohouse.components.PixelImageView
+            android:id="@+id/s_lamp_1"
+            android:tag="small_light_1"
+            android:layout_width="21dp"
+            android:layout_height="32dp"
+            android:layout_gravity="end|top"
+            android:layout_marginEnd="180dp"
+            android:layout_marginTop="128dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/little_lamp_0" />
+
+        <com.example.ecohouse.components.PixelImageView
+            android:id="@+id/s_lamp_2"
+            android:tag="small_light_2"
+            android:layout_width="21dp"
+            android:layout_height="32dp"
+            android:layout_gravity="end|top"
+            android:layout_marginEnd="8dp"
+            android:layout_marginTop="95dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/little_lamp_0" />
+
+        <com.example.ecohouse.components.PixelImageView
+            android:id="@+id/l_lamp"
+            android:tag="large_light"
+            android:layout_width="22dp"
+            android:layout_height="71dp"
+            android:layout_gravity="end|top"
+            android:layout_marginTop="44dp"
+            android:layout_marginEnd="75dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/l_lamp_0" />
+
+
+    </FrameLayout>
+
+    <com.example.ecohouse.components.PixelImageView
+        android:id="@+id/handGrab"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="16dp"
+        android:src="@drawable/hand_default"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/col_1"
+        app:layout_constraintStart_toStartOf="@id/col_1"
+        app:layout_constraintTop_toBottomOf="@+id/thermo" />
+
+
+    <FrameLayout
+        android:visibility="gone"
+        android:id="@+id/tutorial_screen"
+        android:layout_width="400dp"
+        android:layout_height="360dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.example.ecohouse.components.PixelImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/background_info"
+            android:scaleType="fitXY" />
+
+        <LinearLayout
+            android:id="@+id/tutorial_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Blabla de tuto"
+                android:fontFamily="@font/yoster_island"
+                android:textSize="20sp"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="24dp"/>
+
+            <Button
+                android:id="@+id/play_button"
+                android:layout_width="177dp"
+                android:layout_height="59dp"
+                android:background="@drawable/button_states"
+                android:fontFamily="@font/pixel_game"
+                android:text="JOUER"
+                android:textColor="#F6E3BE"
+                android:textSize="32dp"
+                app:backgroundTint="@null" />
+
+        </LinearLayout>
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
